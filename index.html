@@ -425,8 +425,8 @@ section.ph .sub{color:#b5cfe6;font-size:18px;max-width:46ch}section.ph .sub.hi2{
 .nw .sw{display:flex;align-items:center;gap:10px;margin:10px 0;font-weight:700}.nw .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.nw .tabs button{white-space:nowrap}
 .nw .note{font-size:13px;color:var(--mut);margin-top:10px}.nw .fcat{display:flex;flex-wrap:wrap;gap:8px}.nw .fcat span{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
 html,body{overflow-x:clip}.nw .win>div{overflow-x:auto}.nw table{min-width:300px}.nw .chs button{cursor:default}
-@media(max-width:480px){#nv .w{gap:8px}#nv .lg{width:128px;height:auto}#ls{padding:6px;max-width:70px}}
-@media(max-width:360px){#nv .lg{width:100px}#ls{max-width:52px;font-size:12px;padding:6px 2px}#nv .w{gap:6px}}@media(max-width:820px){.nw .row{grid-template-columns:1fr}.nw .row.rev>:first-child{order:0}.nw{padding:44px 0}}
+@media(max-width:480px){#nv .w{gap:8px}#ls{padding:6px;max-width:70px}}
+@media(max-width:360px){#ls{max-width:52px;font-size:12px;padding:6px 2px}#nv .w{gap:6px}}@media(max-width:820px){.nw .row{grid-template-columns:1fr}.nw .row.rev>:first-child{order:0}.nw{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){.nw .scl{animation:none}.nw .bar{transition:none;transform:none!important}}
 
 /* ===== v3: feature catalog, CA access, roadmap ===== */
@@ -492,6 +492,38 @@ nav.s .vlk img{height:34px}nav.s .vlk small{display:none}
 section[style*="var(--card)"],.shsec{background:rgba(255,255,255,.5)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .lpw .lph button{border-radius:99px}
 footer{background:rgba(220,234,246,.75)}
+/* ===== mobile responsive fixes ===== */
+@media(max-width:1100px){#lsx{margin-left:auto}.lgn{margin-left:0}}
+@media(max-width:700px){
+  .hero{padding:36px 0 48px}
+  .stage{padding:10px 0}
+  .stage .fp{display:none}
+  .mus{left:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:7px 11px 7px 9px;font-size:12px;gap:6px}
+}
+@media(max-width:640px){
+  #nv .w{gap:10px;padding:0 14px;height:64px}
+  #nv.s .w{height:54px}
+}
+@media(max-width:480px){
+  #nv .w{gap:8px;padding:0 12px}
+  .vlk{gap:7px;flex:0 1 auto;min-width:0}
+  #nv .vlk img.lg{width:34px;height:34px;flex:none}
+  #nv.s .vlk img.lg{width:30px;height:30px}
+  .vlk b{font-size:16px;white-space:nowrap}
+  .vlk small{display:none}
+  #lsx{padding:6px;font-size:13px;max-width:92px}
+  .lgn{font-size:14px}
+  .burger{font-size:24px;padding:4px;flex:none}
+  .kp b{font-size:14px}
+  .kp small{font-size:11px;line-height:1.25}
+}
+@media(max-width:360px){
+  #nv .w{gap:6px;padding:0 10px}
+  #nv .vlk img.lg{width:30px;height:30px}
+  .vlk b{font-size:15px}
+  #lsx{max-width:78px;font-size:12px;padding:5px 4px}
+  .lgn{font-size:13px}
+}
 </style></head><body>
 <div id="intro" class="intro" aria-hidden="true"><i class="xhz"></i><i class="xgl"></i><i class="xsk l"></i><i class="xsk r"></i><svg class="xrk" viewBox="0 0 80 190" aria-hidden="true"><g class="xfm"><path d="M31 132Q40 190 49 132Z" fill="#FF8A3D" opacity=".55"/><path d="M34 132Q40 172 46 132Z" fill="#FFD28A"/><path d="M37 132Q40 154 43 132Z" fill="#fff"/></g><path d="M22 92L5 138l17-8zM58 92l17 46-17-8z" fill="#001d39"/><path d="M40 4C58 28 63 66 60 132H20C17 66 22 28 40 4Z" fill="#F4F8FF"/><path d="M40 4C58 28 63 66 60 132H40Z" fill="#CFDDF7"/><path d="M40 4C49 14 55 26 58 40H22C25 26 31 14 40 4Z" fill="#0a4174"/><rect x="20" y="104" width="40" height="5" fill="#5ca9e0"/><circle cx="40" cy="70" r="12" fill="#001d39"/><circle cx="40" cy="70" r="8.5" fill="#5ca9e0"/><circle cx="37" cy="67" r="3" fill="#fff" opacity=".8"/><path d="M34 132h12l3 8H31z" fill="#001d39"/><path d="M36 92h8v34h-8z" fill="#0a4174" opacity=".25"/></svg><i class="xrg"></i><div class="it"><span class="il">Get ready to start</span><span class="il">your business journey with</span><strong class="il iv">Vyastha</strong></div><button type="button" class="skp" tabindex="-1">Skip</button></div><noscript><style>#intro{display:none}</style></noscript>
 <a class="skip" href="#top">Skip to content</a>
