@@ -61,28 +61,7 @@
       if (diff > 0) el.textContent = `Save ₹${diff} vs 12 monthly payments`;
     });
 
-    // Hospitality walkthrough video (configurable URL; never fake)
-    const videoWrap = $('#hospitality-video-slot');
-    if (videoWrap) {
-      const vUrl = (CFG.HOSPITALITY_VIDEO_URL || '').trim();
-      const vSrc = isFile && vUrl.startsWith('/') ? vUrl.slice(1) : vUrl;
-      if (vSrc) {
-        videoWrap.innerHTML =
-          `<div class="video-box">` +
-          `<video controls preload="metadata" playsinline poster="${isFile ? 'assets/shots/dashboard.jpg' : '/assets/shots/dashboard.jpg'}">` +
-          `<source src="${vSrc}" type="video/mp4">` +
-          `Your browser does not support embedded video playback.` +
-          `</video>` +
-          `<div class="video-meta"><span>Vyastha Hospitality — Product Walkthrough</span><span>Actual product walkthrough video</span></div>` +
-          `</div>`;
-      } else {
-        videoWrap.innerHTML =
-          `<div class="video-box"><div class="video-fallback">` +
-          `<p><strong>Hospitality walkthrough video</strong></p>` +
-          `<p style="margin-top:6px;font-size:0.9rem">Set <code>HOSPITALITY_VIDEO_URL</code> in <code>CFG</code> to enable playback.</p>` +
-          `</div></div>`;
-      }
-    }
+    // Hospitality walkthrough video removed in favor of interactive SS1-style tabbed showcases below.
   }
 
   /* ---------- 2. Route Metadata & SEO ---------- */
@@ -94,6 +73,10 @@
     '/hospitality': [
       'Vyastha Hospitality — Hotel, Restaurant & Cafe Management Software',
       'Manage hotel rooms, floors, tables, menus, AI menu scanner, QR ordering, restaurant POS, KOT/KDS, reservations, guest folios, housekeeping and reports in one platform.'
+    ],
+    '/vehicle': [
+      'Vyastha Vehicle — Garage, Service Centre & Vehicle Dealer Software',
+      'Manage vehicles by registration number, Service Bills (parts + labour), Service Estimates, Service Due alerts by KM or date, custom vehicle fields and analytics.'
     ],
     '/about': [
       'About Vyastha — Business Management for Indian Businesses',
@@ -193,7 +176,7 @@
 
     const dropBtn = $('.nav-drop-btn');
     if (dropBtn) {
-      const prodPaths = ['/hospitality', '/hotel-management-software', '/restaurant-management-software', '/cafe-management-software', '/qr-ordering-software'];
+      const prodPaths = ['/hospitality', '/vehicle', '/hotel-management-software', '/restaurant-management-software', '/cafe-management-software', '/qr-ordering-software'];
       if (prodPaths.includes(path)) dropBtn.setAttribute('aria-current', 'page');
       else dropBtn.removeAttribute('aria-current');
     }
@@ -352,7 +335,271 @@
     selectShot(0);
   }
 
-  /* ---------- 5. Interactive Purchase-to-Stock Step Preview ---------- */
+  /* ---------- 4b. Hospitality & Vehicle Mode Tabbed Showcases (SS1-style) ---------- */
+  const logoSrc = isFile ? 'assets/logo-icon.png' : '/assets/logo-icon.png';
+
+  function mountModeShowcase(selector, modeLabel, sideItems, screens, ctaHref, ctaText) {
+    $$(selector).forEach((host) => {
+      host.innerHTML =
+        `<div class="tabs" role="tablist" aria-label="${modeLabel} screens"></div>` +
+        `<div class="demo-layout">` +
+        `<div class="shot-frame">` +
+        `<div class="shot-bar"><i></i><i></i><i></i><span class="ms-url"></span></div>` +
+        `<div class="app-mock">` +
+        `<aside class="app-side" aria-hidden="true">` +
+        `<div class="app-side-brand"><img src="${logoSrc}" alt=""><div><b>Vyastha</b><small>${modeLabel}</small></div></div>` +
+        sideItems.map((it) => `<div class="app-nav-item" data-nav="${it.k}"><span>${it.n}</span>${it.b ? `<i>${it.b}</i>` : ''}</div>`).join('') +
+        `</aside>` +
+        `<div class="app-main"></div>` +
+        `</div>` +
+        `<div class="shot-caption"><span>${modeLabel} interface preview</span><span>Illustrative sample data</span></div>` +
+        `</div>` +
+        `<div class="card demo-info">` +
+        `<h3 class="ms-title"></h3>` +
+        `<p class="ms-desc" style="font-size:0.94rem;margin:0"></p>` +
+        `<ul class="check-list ms-points"></ul>` +
+        (ctaHref ? `<a class="btn btn-primary btn-sm" href="${ctaHref}" style="margin-top:8px;align-self:flex-start">${ctaText}</a>` : '') +
+        `</div>` +
+        `</div>`;
+
+      const tabsEl = $('.tabs', host);
+      const urlEl = $('.ms-url', host);
+      const mainEl = $('.app-main', host);
+      const titleEl = $('.ms-title', host);
+      const descEl = $('.ms-desc', host);
+      const ptsEl = $('.ms-points', host);
+
+      const draw = (idx) => {
+        const sc = screens[idx];
+        if (!sc) return;
+        urlEl.textContent = `Vyastha · ${modeLabel} · ${sc.label}`;
+        titleEl.textContent = sc.title;
+        descEl.textContent = sc.desc;
+        ptsEl.innerHTML = sc.points.map((p) => `<li>${p}</li>`).join('');
+        $$('.app-nav-item', host).forEach((n) => n.classList.toggle('active', n.dataset.nav === sc.nav));
+        $$('.tab-btn', tabsEl).forEach((b, j) => b.setAttribute('aria-selected', String(j === idx)));
+        mainEl.innerHTML =
+          `<div class="app-top"><div><h4>${sc.heading}</h4><p>${sc.sub}</p></div>${sc.cta ? `<span class="app-pill-cta">${sc.cta}</span>` : ''}</div>` +
+          (sc.kpis ? `<div class="app-kpis">${sc.kpis.map((k) => `<div class="app-kpi ${k[2] || ''}"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div>` : '') +
+          `<div class="app-panel"><div class="app-panel-head"><span>${sc.panelTitle}</span><span>${sc.panelMeta || 'Sample data'}</span></div>` +
+          sc.rows.map((r) => `<div class="app-row"><div><b>${r[0]}</b>${r[1] ? `<small>${r[1]}</small>` : ''}</div><div>${r[2] || ''}</div><div><span class="app-tag ${r[4] || 'b'}">${r[3]}</span></div></div>`).join('') +
+          `</div>` +
+          (sc.note ? `<div class="app-alert">${sc.note}</div>` : '');
+      };
+
+      tabsEl.innerHTML = screens.map((s, i) => `<button type="button" role="tab" class="tab-btn" aria-selected="${i === 0}" data-i="${i}">${s.label}</button>`).join('');
+      tabsEl.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-i]');
+        if (b) draw(Number(b.dataset.i));
+      });
+      draw(0);
+    });
+  }
+
+  const HOSP_SIDE = [
+    { k: 'setup', n: 'Setup & Rooms' },
+    { k: 'menu', n: 'Menu & AI Scan' },
+    { k: 'qr', n: 'QR Ordering', b: 'Live' },
+    { k: 'kds', n: 'POS & KOT/KDS' },
+    { k: 'folio', n: 'Guest Folios' },
+    { k: 'hk', n: 'Housekeeping' },
+    { k: 'rep', n: 'Reports' }
+  ];
+  const HOSP_SCREENS = [
+    {
+      label: 'Setup & Rooms', nav: 'setup',
+      heading: 'Property & Room Configuration', sub: 'Hotel, Resort, Lodge, Restaurant, Cafe, Dhaba & Cloud Kitchen wizard.',
+      cta: '+ Add Room / Floor',
+      kpis: [['Property Type', 'Hotel + Dining'], ['Floors / Rooms', '3 Floors · 24'], ['Active Tables', '16 Tables', 'ok']],
+      panelTitle: 'Floors & Rooms Snapshot', panelMeta: 'Live status',
+      rows: [
+        ['Room 101 · Deluxe', 'Floor 1 · ₹2,800 / night', 'Guest Stay', 'Occupied', 'b'],
+        ['Room 102 · Standard', 'Floor 1 · ₹1,900 / night', 'Ready for check-in', 'Available', 'g'],
+        ['Table T-04 · Indoor', '4-Seater · QR Active', 'Open Order #214', 'Dining', 'y'],
+        ['Table T-08 · Garden', '6-Seater · QR Active', 'No active bill', 'Free', 'g']
+      ],
+      note: 'Choose your business type once during setup — Vyastha enables only the relevant modules (rooms, dining, kitchen).',
+      title: 'Guided setup for every hospitality format',
+      desc: 'Configure floors, rooms, tariffs, dining sections and GST/service-charge rules from one wizard.',
+      points: ['Supports Hotel, Lodge, Resort, Guest House, Restaurant, Cafe, Dhaba & Cloud Kitchen', 'Separate room and table configuration panels', 'Module visibility adapts to your property']
+    },
+    {
+      label: 'Menu & AI Scan', nav: 'menu',
+      heading: 'Menu Management & AI Scanner', sub: 'Scan printed menus into draft categories and items before publishing.',
+      cta: 'Scan Menu (AI)',
+      kpis: [['Categories', '8 Active'], ['Menu Items', '74 Live'], ['Drafts Pending', '6 Review', 'warn']],
+      panelTitle: 'Menu Items (Sample)', panelMeta: 'Dining & Room Service',
+      rows: [
+        ['Paneer Butter Masala', 'Main Course · Veg', '₹280', 'In Stock', 'g'],
+        ['Cold Coffee', 'Beverages · Cafe', '₹140', 'In Stock', 'g'],
+        ['Veg Club Sandwich', 'Quick Bites', '₹180', 'Draft', 'y'],
+        ['Masala Chai Flask', 'Room Service', '₹120', 'In Stock', 'g']
+      ],
+      note: 'Scanned menu items save as drafts first so you review names, prices and taxes before publishing live.',
+      title: 'Digitize your menu fast with AI Menu Scanner',
+      desc: 'Organize dine-in, takeaway and room-service items with categories, taxes and recipe links.',
+      points: ['Upload printed menu photos into draft items', 'Review prices, GST & availability before publishing', 'Links cleanly to Recipe & Inventory tracking']
+    },
+    {
+      label: 'QR Ordering', nav: 'qr',
+      heading: 'Table QR & Room QR Ordering', sub: 'Guests scan at the table or in-room to browse and order directly.',
+      cta: 'Generate QR Pack',
+      kpis: [['Table QRs', '16 Active', 'ok'], ['Room QRs', '24 Active', 'ok'], ['QR Orders Today', '38 Orders']],
+      panelTitle: 'Incoming QR Orders', panelMeta: 'Auto-synced',
+      rows: [
+        ['Table T-04 · #QR-318', '2× Cold Coffee, 1× Sandwich', '₹460 · Table Bill', 'New Order', 'y'],
+        ['Room 101 · #QR-319', '1× Masala Chai Flask', '₹120 · Room Service', 'Sent to KDS', 'b'],
+        ['Table T-02 · #QR-315', '1× Thali, 2× Roti', '₹340 · Table Bill', 'Served', 'g']
+      ],
+      note: 'Table QR orders stay on Restaurant Table Billing unless explicitly transferred where eligible.',
+      title: 'Contactless ordering tied to the exact table or room',
+      desc: 'Generate unique QR codes per table and room with special instructions and order tracking.',
+      points: ['Table QR and Room QR modes controlled separately', 'Orders flow straight into KOT & KDS', 'Reduces manual re-entry and waiter mistakes']
+    },
+    {
+      label: 'POS & KOT/KDS', nav: 'kds',
+      heading: 'Kitchen Display (KDS) & Restaurant POS', sub: 'Route KOTs to kitchen sections and settle dine-in bills smoothly.',
+      cta: '+ New POS Order',
+      kpis: [['KOTs Preparing', '5 Active', 'warn'], ['Ready to Serve', '3 Ready', 'ok'], ['Avg Prep Time', '14 min']],
+      panelTitle: 'Kitchen Ticket Queue', panelMeta: 'Live KDS view',
+      rows: [
+        ['KOT-042 · Table T-04', '2× Cold Coffee · Bar', '4 min ago', 'Preparing', 'y'],
+        ['KOT-041 · Room 101', '1× Masala Chai · Pantry', '2 min ago', 'Ready', 'g'],
+        ['KOT-040 · Takeaway', '1× Paneer Tikka · Tandoor', '9 min ago', 'Preparing', 'y']
+      ],
+      note: 'Restaurant POS bills settle independently at the counter or table with full payment tracking.',
+      title: 'Coordinated kitchen prep & fast restaurant POS',
+      desc: 'Keep front-of-house and kitchen synchronized with structured KOT tickets and status updates.',
+      points: ['Dedicated Restaurant POS page for dine-in & takeaway', 'Real-time KDS ticket queue (Preparing → Ready → Served)', 'Supports splits by kitchen section']
+    },
+    {
+      label: 'Guest Folios', nav: 'folio',
+      heading: 'Hotel Reservations & Guest Folio Ledger', sub: 'Append-only ledger with integer-paise balance accounting.',
+      cta: 'Final Invoice',
+      kpis: [['Total Charges', '₹9,220'], ['Advance / Paid', '₹5,000', 'ok'], ['Balance Due', '₹4,220', 'warn']],
+      panelTitle: 'Folio · Room 101 (Sample Guest)', panelMeta: 'Distinct from Table Billing',
+      rows: [
+        ['Nightly Room Charge × 3', 'Deluxe Room · ₹2,800/night', '+₹8,400', 'Room Charge', 'b'],
+        ['Room Service #QR-319', 'Transferred eligible order', '+₹120', 'Transferred', 'y'],
+        ['Restaurant Dinner #184', 'Eligible guest order transfer', '+₹700', 'Transferred', 'y'],
+        ['UPI Advance Payment', 'Receipt · TXN-9012', '−₹5,000', 'Paid', 'g']
+      ],
+      note: 'Restaurant table billing and hotel guest folio billing are distinct. Only eligible room-service or restaurant orders are transferred via the supported workflow.',
+      title: 'Accurate hotel billing & checkout settlement',
+      desc: 'Track reservations, check-in/check-out, room charges, advances, refunds and final invoices in one append-only folio.',
+      points: ['Single posting guard prevents duplicate order transfers', 'Integer-paise balance math for exact totals & refunds', 'Final folio invoice PDF on check-out']
+    },
+    {
+      label: 'Housekeeping', nav: 'hk',
+      heading: 'Housekeeping, Maintenance & Requests', sub: 'Keep rooms clean, issues tracked and staff assigned.',
+      cta: '+ Assign Task',
+      kpis: [['Clean & Ready', '18 Rooms', 'ok'], ['Needs Cleaning', '4 Rooms', 'warn'], ['Maintenance', '2 Open', 'bad']],
+      panelTitle: 'Room & Service Tasks', panelMeta: 'Staff view',
+      rows: [
+        ['Room 204 · Checkout Clean', 'Assigned to Staff A', 'Priority High', 'Pending', 'y'],
+        ['Room 101 · Extra Towels', 'Guest Service Request', 'In Progress', 'Active', 'b'],
+        ['Room 302 · AC Check', 'Maintenance Ticket', 'Open Issue', 'Open', 'r']
+      ],
+      title: 'Smooth housekeeping & guest service requests',
+      desc: 'Assign cleaning tasks, monitor maintenance tickets and respond to guest requests tied to each room.',
+      points: ['Dedicated Housekeeping & Maintenance screens', 'Guest service requests linked to room context', 'Staff "My Tasks" view for clean daily execution']
+    }
+  ];
+
+  const VEH_SIDE = [
+    { k: 'setup', n: 'Vehicle Setup' },
+    { k: 'bill', n: 'Service Bills' },
+    { k: 'est', n: 'Service Estimates' },
+    { k: 'due', n: 'Service Due', b: '3 Due' },
+    { k: 'mast', n: 'Vehicles Master' },
+    { k: 'ana', n: 'Vehicle Analytics' }
+  ];
+  const VEH_SCREENS = [
+    {
+      label: 'Service Bills', nav: 'bill',
+      heading: 'Service Vehicle Bill Builder', sub: 'Parts and labour tracked separately on the same GST-ready bill.',
+      cta: '+ New Service Bill',
+      kpis: [['Parts Total', '₹2,650'], ['Labour / Work', '₹950'], ['Bill Total', '₹3,600', 'ok']],
+      panelTitle: 'Service Bill · SB-0108 (MH12 AB 4821)', panelMeta: 'Odometer: 24,500 KM',
+      rows: [
+        ['Engine Oil 1L (Part)', 'Qty 2 · Stock auto-deducted', '₹1,100', 'Part', 'b'],
+        ['Brake Pad Set (Part)', 'Qty 1 · OEM SKU', '₹1,550', 'Part', 'b'],
+        ['General Service & Labour', 'Oil change + inspection', '₹950', 'Labour', 'g']
+      ],
+      note: 'Saved inside the core invoices collection with invoice_type = "service", so Payments, Reminders, Analytics and Dashboard stay connected.',
+      title: 'Separate parts and labour in every service bill',
+      desc: 'Build complete garage & workshop bills with registration number, odometer KM, spare parts and labour charges.',
+      points: ['Parts go into line_items so Analytics tracks real parts', 'Labour / work done tracked in labour_items', 'Connects directly to Payments, PDFs & Reminders']
+    },
+    {
+      label: 'Service Estimates', nav: 'est',
+      heading: 'Service Estimates (Quotations)', sub: 'Share repair & service estimates before touching stock or payment.',
+      cta: '+ New Estimate',
+      kpis: [['Open Estimates', '7 Active'], ['Approved', '4 Ready', 'ok'], ['Converted', '12 This Mo']],
+      panelTitle: 'Recent Estimates (EST Prefix)', panelMeta: 'Sample data',
+      rows: [
+        ['EST-0044 · MP09 CD 1102', 'Clutch plate + labour estimate', '₹4,850', 'Sent', 'b'],
+        ['EST-0043 · MH12 AB 4821', 'Periodic 24K service', '₹3,600', 'Converted ✓', 'g'],
+        ['EST-0041 · RJ14 XY 9980', 'Denting & painting job', '₹7,200', 'Pending', 'y']
+      ],
+      note: 'Estimates do not deduct stock or require KM-in. Convert any approved estimate directly into a pre-filled Service Bill.',
+      title: 'Quote jobs cleanly with Service Estimates',
+      desc: 'Send transparent parts + labour estimates first, then convert approved jobs into Service Bills in one click.',
+      points: ['Uses dedicated EST numbering & quotation flow', 'Zero stock movement until converted & billed', 'Auto-marks estimate as converted when billed']
+    },
+    {
+      label: 'Service Due', nav: 'due',
+      heading: 'Service Due Tracking (Date & KM)', sub: 'Worked out automatically from each vehicle’s latest service bill.',
+      cta: 'Send Reminder',
+      kpis: [['Overdue', '3 Vehicles', 'bad'], ['Due Soon', '6 Vehicles', 'warn'], ['Serviced This Mo', '28 Done', 'ok']],
+      panelTitle: 'Upcoming & Overdue Vehicles', panelMeta: 'Read-only tracker',
+      rows: [
+        ['MH12 AB 4821 · Swift', 'Due at 25,000 KM (Curr: 24,500)', '500 KM left', 'Due Soon', 'y'],
+        ['MP09 CD 1102 · Activa', 'Due Date: 12 Dec 2026', 'Past due', 'Overdue', 'r'],
+        ['DL03 EF 7721 · Creta', 'Due at 40,000 KM or Mar 2027', 'On track', 'Scheduled', 'g']
+      ],
+      note: 'When a vehicle is serviced again, its latest bill updates the highest KM and clears it from the due list automatically.',
+      title: 'Never miss repeat service business',
+      desc: 'Automatically identify vehicles due or overdue by next service date or odometer KM.',
+      points: ['Reads from each vehicle’s latest service bill', 'Supports both Date-based and KM-based reminders', 'Separate from general payment Reminders screen']
+    },
+    {
+      label: 'Vehicles Master', nav: 'mast',
+      heading: 'Self-Filling Vehicles Master', sub: 'One record per registration number per business.',
+      cta: 'Search Reg No.',
+      kpis: [['Total Vehicles', '142 Saved'], ['Auto-Updated', '100%', 'ok'], ['Custom Fields', 'Enabled']],
+      panelTitle: 'Vehicle Directory (Sample)', panelMeta: 'Auto-populated',
+      rows: [
+        ['MH12 AB 4821', 'Maruti Swift · Petrol · Owner A', '24,500 KM', '3 Bills', 'b'],
+        ['MP09 CD 1102', 'Honda Activa · Owner B', '18,200 KM', '5 Bills', 'b'],
+        ['GJ01 EV 2094', 'Tata Nexon EV · Electric', '11,400 KM', '2 Bills', 'g']
+      ],
+      note: 'Type a registration number on any new Service Bill or Vehicle Invoice to auto-fill customer and vehicle details.',
+      title: 'Every vehicle history in one lookup',
+      desc: 'Automatically builds a vehicle profile on every saved Vehicle Invoice or Service Bill.',
+      points: ['Supports Petrol, Diesel, CNG, Hybrid & EV powertrain info', 'Custom vehicle fields editor built in', 'Instant auto-fill saves counter billing time']
+    },
+    {
+      label: 'Vehicle Analytics', nav: 'ana',
+      heading: 'Vehicle & Workshop Analytics', sub: 'See parts vs labour revenue, repeat vehicles and top spare parts.',
+      cta: 'Export Report',
+      kpis: [['Service Revenue', '₹1,48,500', 'ok'], ['Parts Share', '68%'], ['Labour Share', '32%']],
+      panelTitle: 'Top Spare Parts & Jobs', panelMeta: 'Sample period',
+      rows: [
+        ['Engine Oil 1L', '42 units billed', '₹23,100', 'Top Part', 'g'],
+        ['Brake Pad Set', '18 sets billed', '₹27,900', 'High Rev', 'b'],
+        ['General Service Labour', '36 jobs completed', '₹34,200', 'Labour', 'y']
+      ],
+      title: 'Clear insight into parts vs labour performance',
+      desc: 'Understand workshop income, spare-parts movement and GST split without messy spreadsheets.',
+      points: ['Dedicated Vehicle Analytics view', 'Parts and labour revenue clearly separated', 'Seamless GST split calculation for vehicle billing']
+    }
+  ];
+
+  mountModeShowcase('#hosp-showcase-home', 'Hospitality', HOSP_SIDE, HOSP_SCREENS, '/hospitality', 'Explore Vyastha Hospitality →');
+  mountModeShowcase('#hosp-showcase-page', 'Hospitality', HOSP_SIDE, HOSP_SCREENS, '', '');
+  mountModeShowcase('#veh-showcase-home', 'Vehicle Mode', VEH_SIDE, VEH_SCREENS, '/vehicle', 'Explore Vyastha Vehicle →');
+  mountModeShowcase('#veh-showcase-page', 'Vehicle Mode', VEH_SIDE, VEH_SCREENS, '', '');
   const purchaseSteps = [
     ['Upload', 'Upload a photo or PDF of your supplier purchase invoice.'],
     ['Analyse', 'Vyastha extracts supplier, GSTIN, invoice number, date, line items and GST total.'],

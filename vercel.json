@@ -1,11 +1,11 @@
 {
   "rewrites": [
     {
-      "source": "/:route(about|features|pricing|founders|security|contact|hospitality|business-billing-software|pos-billing-software|inventory-management|hotel-management-software|restaurant-management-software|cafe-management-software|qr-ordering-software)",
+      "source": "/:route(about|features|pricing|founders|security|contact|hospitality|vehicle|business-billing-software|pos-billing-software|inventory-management|hotel-management-software|restaurant-management-software|cafe-management-software|qr-ordering-software)",
       "destination": "/index.html"
     },
     {
-      "source": "/:route(about|features|pricing|founders|security|contact|hospitality|business-billing-software|pos-billing-software|inventory-management|hotel-management-software|restaurant-management-software|cafe-management-software|qr-ordering-software)/",
+      "source": "/:route(about|features|pricing|founders|security|contact|hospitality|vehicle|business-billing-software|pos-billing-software|inventory-management|hotel-management-software|restaurant-management-software|cafe-management-software|qr-ordering-software)/",
       "destination": "/index.html"
     }
   ]

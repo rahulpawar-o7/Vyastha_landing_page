@@ -85,11 +85,10 @@
   <link rel="stylesheet" href="/styles/site.css">
 
   <!-- Central configuration: edit links, prices, trial periods and walkthrough video URL here -->
-  <script>
+      <script>
     window.VYASTHA_CFG = {
       START_FREE_URL: "https://discover.vyastha.in/register",
       LOGIN_URL: "https://vyastha.in",
-      HOSPITALITY_VIDEO_URL: "/assets/video/hospitality-walkthrough.mp4",
       INSTAGRAM_URL: "https://www.instagram.com/vyastha_business",
       FACEBOOK_URL: "https://www.facebook.com/share/19Xf4YQLMX/",
       YOUTUBE_URL: "",
@@ -136,6 +135,10 @@
               <b>Vyastha Hospitality <span class="badge badge-ok">Live</span></b>
               <small>Hotels, resorts, restaurants, cafes, QR ordering, KOT &amp; guest folios</small>
             </a>
+            <a class="nav-drop-item" href="/vehicle" role="menuitem">
+              <b>Vyastha Vehicle <span class="badge badge-ok">Live</span></b>
+              <small>Garages, service centres, vehicle dealers, service bills &amp; KM reminders</small>
+            </a>
           </div>
         </div>
         <a href="/features">Features</a>
@@ -169,14 +172,14 @@
             <p class="hero-sub">Manage billing, GST invoices, POS, inventory, purchases, payments, team and AI — all from one connected business platform.</p>
             <div class="btn-row">
               <a class="btn btn-primary btn-lg" href="#" data-c="START_FREE_URL">Start Free →</a>
-              <a class="btn btn-lg" href="#ecosystem">Explore Vyastha</a>
-              <a class="btn btn-ghost btn-lg" href="#hospitality-demo">Watch Product Demo</a>
+              <a class="btn btn-lg" href="#ecosystem">Explore Modes</a>
+              <a class="btn btn-ghost btn-lg" href="#demo">See Product Tour</a>
             </div>
             <div class="hero-trust">
               <span>GST-ready invoicing</span>
-              <span>Real-time inventory</span>
-              <span>Role-based access</span>
-              <span>Vyastha Hospitality included</span>
+              <span>Hospitality Mode Live</span>
+              <span>Vehicle Mode Live</span>
+              <span>More modes coming soon</span>
             </div>
             <p class="hero-tagline">Smart Billing · Smart Business<em>Vyastha – Sab sambhal lega!</em></p>
           </div>
@@ -228,113 +231,100 @@
         </div>
       </section>
 
-      <!-- 3. VYASTHA PRODUCT ECOSYSTEM -->
+      <!-- 3. VYASTHA PRODUCT ECOSYSTEM & INDUSTRY MODES -->
       <section class="section" id="ecosystem">
         <div class="container">
           <div class="section-head center">
-            <span class="eyebrow">Vyastha Ecosystem</span>
-            <h2>Purpose-built products for how you operate.</h2>
-            <p class="lead">Start with the core business suite or enable full hospitality operations for hotels, restaurants and cafes — all under one platform.</p>
+            <span class="eyebrow">Dedicated Industry Modes</span>
+            <h2>One platform. Separate modes for every business.</h2>
+            <p class="lead">Vyastha gives each industry its own tailored workflow. Right now our core Business Suite plus <strong>2 specialized modes</strong> (Hospitality &amp; Vehicle) are live — with more business modes coming soon.</p>
           </div>
 
-          <div class="grid-2">
-            <article class="card eco-card">
+          <div class="modes-grid">
+            <article class="card mode-card">
               <div class="eco-meta">
-                <h3>Vyastha Business Management</h3>
-                <span class="badge badge-ok">Available</span>
+                <h3>Business Management</h3>
+                <span class="badge badge-ok">Live</span>
               </div>
-              <p>For retail shops, medical stores, traders, wholesalers, distributors, manufacturers, service businesses and garages.</p>
+              <p>For retail shops, medical stores, traders, wholesalers, manufacturers &amp; service businesses.</p>
               <ul class="check-list">
-                <li>GST billing, quotations, invoice PDFs &amp; UPI QR</li>
-                <li>POS billing with barcode generation &amp; phone scanner</li>
-                <li>Purchase invoice scanning into draft &amp; verified inventory</li>
-                <li>Customer dues, partial payments, expenses &amp; analytics</li>
-                <li>Team payroll, role permissions, Ask Vyastha AI &amp; CA Access</li>
+                <li>GST billing, quotations &amp; UPI QR PDFs</li>
+                <li>POS billing, barcodes &amp; purchase scan</li>
+                <li>Inventory, dues, expenses &amp; payroll</li>
+                <li>Ask Vyastha AI &amp; separate CA access</li>
               </ul>
-              <div class="eco-foot btn-row">
-                <a class="btn btn-primary" href="/features">Explore Business Features →</a>
-                <a class="btn btn-ghost" href="/business-billing-software">GST Billing</a>
+              <div class="mode-foot">
+                <a class="btn btn-primary btn-block" href="/features">Explore Business Suite →</a>
               </div>
             </article>
 
-            <article class="card eco-card card-navy">
+            <article class="card mode-card card-navy">
               <div class="eco-meta">
                 <h3>Vyastha Hospitality</h3>
-                <span class="badge badge-ok">Available</span>
+                <span class="badge badge-ok">Live</span>
               </div>
-              <p>For hotels, resorts, lodges, guest houses, restaurants, cafes, dhabas and cloud kitchens.</p>
+              <p>For hotels, resorts, lodges, guest houses, restaurants, cafes, dhabas &amp; cloud kitchens.</p>
               <ul class="check-list">
-                <li>Room, floor &amp; table configuration with guided setup wizard</li>
-                <li>Menu management, AI menu scanner &amp; recipe tracking</li>
-                <li>Table QR &amp; Room QR ordering into KOT &amp; Kitchen Display (KDS)</li>
-                <li>Reservations, check-in/check-out, guest folios &amp; housekeeping</li>
-                <li>Distinct restaurant table billing &amp; hotel guest folio billing</li>
+                <li>Rooms, floors, tables &amp; menu setup</li>
+                <li>AI Menu Scanner &amp; Table/Room QR ordering</li>
+                <li>Restaurant POS, KOT &amp; Kitchen Display</li>
+                <li>Guest folios, housekeeping &amp; reports</li>
               </ul>
-              <div class="eco-foot btn-row">
-                <a class="btn btn-light" href="/hospitality">Explore Vyastha Hospitality →</a>
-                <a class="btn btn-outline-light" href="#hospitality-demo">Watch Walkthrough</a>
+              <div class="mode-foot">
+                <a class="btn btn-light btn-block" href="/hospitality">Explore Hospitality Mode →</a>
               </div>
             </article>
+
+            <article class="card mode-card">
+              <div class="eco-meta">
+                <h3>Vyastha Vehicle</h3>
+                <span class="badge badge-ok">Live</span>
+              </div>
+              <p>For garages, auto workshops, service centres &amp; vehicle dealers.</p>
+              <ul class="check-list">
+                <li>Service Bills (separate parts &amp; labour)</li>
+                <li>Service Estimates (EST → Service Bill)</li>
+                <li>Service Due tracking by Date &amp; KM</li>
+                <li>Self-filling Vehicles Master &amp; analytics</li>
+              </ul>
+              <div class="mode-foot">
+                <a class="btn btn-primary btn-block" href="/vehicle">Explore Vehicle Mode →</a>
+              </div>
+            </article>
+          </div>
+
+          <div style="margin-top:40px">
+            <h3 style="text-align:center;margin-bottom:6px">Upcoming Industry Modes <span class="badge badge-soon">Coming Soon</span></h3>
+            <p style="text-align:center;color:var(--mut);font-size:0.94rem">Planned dedicated modes currently in our product roadmap (not yet available):</p>
+            <div class="future-grid">
+              <article class="card future-card"><h3>Gym &amp; Fitness <span class="badge badge-soon">Coming Soon</span></h3><p>Member plans, renewals, attendance, trainer batches &amp; fee reminders.</p></article>
+              <article class="card future-card"><h3>Hospital &amp; Clinic <span class="badge badge-soon">Coming Soon</span></h3><p>Patient records, appointments, OPD billing &amp; clinic workflow.</p></article>
+              <article class="card future-card"><h3>Clothing &amp; Garments <span class="badge badge-soon">Coming Soon</span></h3><p>Size/color variants, barcode tags, seasonal stock &amp; GST billing for kapda vyaparis.</p></article>
+              <article class="card future-card"><h3>Salon &amp; Spa <span class="badge badge-soon">Coming Soon</span></h3><p>Appointment booking, service packages, staff commissions &amp; counter billing.</p></article>
+              <article class="card future-card"><h3>Coaching &amp; Education <span class="badge badge-soon">Coming Soon</span></h3><p>Student batches, fee schedules, receipts &amp; attendance management.</p></article>
+              <article class="card future-card"><h3>Electronics &amp; Mobiles <span class="badge badge-soon">Coming Soon</span></h3><p>Serial/IMEI tracking, warranty logs &amp; repair job sheets.</p></article>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. DEDICATED HOSPITALITY SECTION -->
+      <!-- 4. DEDICATED HOSPITALITY SECTION (Interactive SS1-style showcase, no video) -->
       <section class="section section-navy" id="hospitality">
         <div class="container">
           <div class="section-head">
-            <span class="eyebrow">Vyastha Hospitality</span>
+            <span class="eyebrow">Vyastha Hospitality Mode · Live</span>
             <h2>One Platform to Run Your Hotel, Restaurant &amp; Cafe.</h2>
-            <p class="lead">Built for Indian hotels, lodges, resorts, guest houses, restaurants, cafes, dhabas and cloud kitchens — from QR ordering and kitchen prep to guest check-out and reports.</p>
+            <p class="lead">Switch between the tabs below to explore how Vyastha Hospitality runs rooms, tables, AI menu scanning, QR ordering, KOT/KDS, guest folios and housekeeping.</p>
           </div>
 
-          <div class="hosp-grid">
-            <div>
-              <h3 style="margin-bottom:14px">Verified Hospitality Capabilities</h3>
-              <div class="chip-grid">
-                <span class="chip">Hotel Setup</span>
-                <span class="chip">Restaurant Setup</span>
-                <span class="chip">Cafe Configuration</span>
-                <span class="chip">Room &amp; Floor Management</span>
-                <span class="chip">Table Management</span>
-                <span class="chip">Menu Management</span>
-                <span class="chip">AI Menu Scanner</span>
-                <span class="chip">Table QR Generation</span>
-                <span class="chip">Room QR Generation</span>
-                <span class="chip">QR Ordering</span>
-                <span class="chip">Restaurant POS</span>
-                <span class="chip">KOT &amp; Kitchen Display</span>
-                <span class="chip">Reservations</span>
-                <span class="chip">Guest Check-in / Check-out</span>
-                <span class="chip">Guest Folio</span>
-                <span class="chip">Hotel Billing</span>
-                <span class="chip">Room Service</span>
-                <span class="chip">Inventory &amp; Purchases</span>
-                <span class="chip">Recipe Management</span>
-                <span class="chip">Housekeeping</span>
-                <span class="chip">Staff Management</span>
-                <span class="chip">Service Requests</span>
-                <span class="chip">Notifications</span>
-                <span class="chip">Hospitality Reports</span>
-              </div>
+          <div id="hosp-showcase-home"></div>
 
-              <div class="callout" style="margin-top:24px">
-                <strong>Clear Separation: Restaurant Billing vs Hotel Guest Folio</strong>
-                Restaurant table billing and hotel guest folio billing operate as distinct workflows. Eligible room-service and restaurant orders can be transferred to a guest folio through the supported workflow — table orders are not automatically converted into hotel room charges.
-              </div>
-
-              <div class="btn-row" style="margin-top:24px">
-                <a class="btn btn-light" href="/hospitality">Explore Vyastha Hospitality →</a>
-                <a class="btn btn-outline-light" href="#" data-c="START_FREE_URL">Start Free</a>
-              </div>
-            </div>
-
-            <div id="hospitality-demo">
-              <div id="hospitality-video-slot"></div>
-            </div>
+          <div class="callout" style="margin-top:24px">
+            <strong>Clear Separation: Restaurant Billing vs Hotel Guest Folio</strong>
+            Restaurant table billing and hotel guest folio billing operate as distinct workflows. Eligible room-service and restaurant orders can be transferred to a guest folio through the supported workflow — table orders are not automatically converted into hotel room charges.
           </div>
 
-          <h3 style="margin-top:44px;margin-bottom:8px">End-to-End Hospitality Workflow</h3>
+          <h3 style="margin-top:36px;margin-bottom:8px">End-to-End Hospitality Workflow</h3>
           <div class="workflow" aria-label="Hospitality workflow">
             <div class="wf-step"><b>01</b>Business Setup</div>
             <div class="wf-step"><b>02</b>Rooms &amp; Tables</div>
@@ -346,6 +336,19 @@
             <div class="wf-step"><b>08</b>Payment</div>
             <div class="wf-step"><b>09</b>Checkout &amp; Reports</div>
           </div>
+        </div>
+      </section>
+
+      <!-- 4b. DEDICATED VEHICLE MODE SECTION (Interactive SS1-style showcase) -->
+      <section class="section section-alt" id="vehicle-mode">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Vyastha Vehicle Mode · Live</span>
+            <h2>Built for Garages, Service Centres &amp; Vehicle Dealers.</h2>
+            <p class="lead">Track every vehicle by registration number, split spare parts and labour on Service Bills, convert Service Estimates in one click, and follow up on Service Due dates &amp; KM.</p>
+          </div>
+
+          <div id="veh-showcase-home"></div>
         </div>
       </section>
 
@@ -657,25 +660,14 @@
         </div>
       </section>
 
-      <section class="section section-navy" id="hosp-walkthrough">
+      <section class="section section-navy" id="hosp-showcase">
         <div class="container">
           <div class="section-head">
-            <span class="eyebrow">Product Walkthrough</span>
-            <h2>See Vyastha Hospitality in motion.</h2>
-            <p class="lead">Watch the guided product walkthrough covering hospitality setup, QR ordering, kitchen workflow, billing and operations.</p>
+            <span class="eyebrow">Interactive Preview</span>
+            <h2>Explore every Hospitality screen.</h2>
+            <p class="lead">Click through Setup &amp; Rooms, Menu &amp; AI Scan, QR Ordering, POS &amp; KOT/KDS, Guest Folios and Housekeeping to see how Vyastha Hospitality works.</p>
           </div>
-          <div id="hospitality-video-slot-page" style="max-width:920px">
-            <div class="video-box">
-              <video controls preload="metadata" playsinline poster="/assets/shots/dashboard.jpg">
-                <source src="/assets/video/hospitality-walkthrough.mp4" type="video/mp4">
-                Your browser does not support embedded video playback.
-              </video>
-              <div class="video-meta">
-                <span>Vyastha Hospitality — Guided Walkthrough</span>
-                <span>Actual product walkthrough video</span>
-              </div>
-            </div>
-          </div>
+          <div id="hosp-showcase-page"></div>
         </div>
       </section>
 
@@ -746,6 +738,66 @@
       </section>
     </div>
 
+    <!-- ==================== ROUTE: /vehicle ==================== -->
+    <div class="route-view" data-route="/vehicle" hidden>
+      <section class="page-hero">
+        <div class="container">
+          <span class="eyebrow">Vyastha Vehicle Mode · Live</span>
+          <h1>Built for Garages, Service Centres &amp; Vehicle Dealers.</h1>
+          <p class="lead">One record per registration number, Service Bills with separate spare parts &amp; labour, one-click Service Estimates, Date/KM Service Due reminders, EV/fuel custom fields and Vehicle Analytics.</p>
+          <div class="btn-row">
+            <a class="btn btn-light btn-lg" href="#" data-c="START_FREE_URL">Start Free →</a>
+            <a class="btn btn-outline-light btn-lg" href="#veh-showcase">Explore Screens</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-navy" id="veh-showcase">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Interactive Preview</span>
+            <h2>See how Vehicle Mode works.</h2>
+            <p class="lead">Switch through Service Bills, Service Estimates, Service Due alerts, Vehicles Master and Vehicle Analytics.</p>
+          </div>
+          <div id="veh-showcase-page"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">How It Works</span>
+            <h2>From vehicle intake to repeat service.</h2>
+          </div>
+          <div class="workflow wf-light" style="grid-template-columns:repeat(6,minmax(0,1fr))">
+            <div class="wf-step"><b>01</b>Reg No. Lookup</div>
+            <div class="wf-step"><b>02</b>Service Estimate</div>
+            <div class="wf-step"><b>03</b>Parts &amp; Labour Bill</div>
+            <div class="wf-step"><b>04</b>Payment &amp; PDF</div>
+            <div class="wf-step"><b>05</b>Auto Vehicles Master</div>
+            <div class="wf-step"><b>06</b>Next Service Due</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Verified Modules</span>
+            <h2>Everything included in Vehicle Mode</h2>
+          </div>
+          <div class="grid-3">
+            <article class="card"><h3>Service Vehicle Bills</h3><p>Parts go into line items so stock and top-products analytics stay accurate; labour / work done is billed separately in the same GST-ready invoice.</p></article>
+            <article class="card"><h3>Service Estimates (EST)</h3><p>Create repair quotes with vehicle details, parts &amp; labour without deducting stock. Convert any approved estimate directly into a Service Bill.</p></article>
+            <article class="card"><h3>Service Due (Date &amp; KM)</h3><p>Automatically calculates which vehicles are due or overdue based on the latest service bill's next service date or odometer KM.</p></article>
+            <article class="card"><h3>Self-Filling Vehicles Master</h3><p>Every saved Vehicle Invoice or Service Bill creates or refreshes a vehicle record by registration number for instant auto-fill next time.</p></article>
+            <article class="card"><h3>Custom Fields &amp; Powertrain</h3><p>Supports Petrol, Diesel, CNG, Hybrid &amp; EV fields plus a custom vehicle fields editor for garage-specific data.</p></article>
+            <article class="card"><h3>Vehicle Analytics</h3><p>Separate visibility into spare parts revenue, labour income, GST split and repeat vehicle performance.</p></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <!-- ==================== ROUTE: /features ==================== -->
     <div class="route-view" data-route="/features" hidden>
       <section class="page-hero">
@@ -772,6 +824,9 @@
             <article class="card"><h3>Team Management <span class="badge badge-pro">Pro</span></h3><ul class="check-list"><li>Role-based permissions</li><li>Attendance, leave &amp; overtime</li><li>Advances &amp; recovery ledger</li><li>Owner/Admin-only payroll control</li></ul></article>
             <article class="card"><h3>Ask Vyastha AI <span class="badge badge-pro">Pro</span></h3><ul class="check-list"><li>Natural-language business queries</li><li>Voice &amp; text interaction</li><li>Sales, stock &amp; payment insights</li><li>Multilingual demo on homepage</li></ul></article>
             <article class="card card-navy"><h3>CA Access &amp; GST <span class="badge badge-navy">For CAs</span></h3><ul class="check-list"><li>GST Sales dashboard</li><li>GSTR-1 preparation report</li><li>GSTR-3B outward section</li><li>Excel, PDF &amp; CSV (zip) exports</li></ul></article>
+            <article class="card"><h3>Vyastha Hospitality <span class="badge badge-ok">Live</span></h3><ul class="check-list"><li>Hotel, Resort, Restaurant &amp; Cafe setup</li><li>AI Menu Scanner &amp; Table/Room QR ordering</li><li>Restaurant POS, KOT &amp; Kitchen Display</li><li>Guest folios, housekeeping &amp; reports</li></ul><a class="btn btn-sm" href="/hospitality" style="margin-top:14px">Explore Hospitality →</a></article>
+            <article class="card"><h3>Vyastha Vehicle <span class="badge badge-ok">Live</span></h3><ul class="check-list"><li>Service Bills (separate parts &amp; labour)</li><li>Service Estimates (EST → Bill)</li><li>Service Due by Date &amp; KM</li><li>Self-filling Vehicles Master &amp; analytics</li></ul><a class="btn btn-sm" href="/vehicle" style="margin-top:14px">Explore Vehicle Mode →</a></article>
+            <article class="card future-card"><h3>Upcoming Modes <span class="badge badge-soon">Coming Soon</span></h3><ul class="check-list"><li>Gym &amp; Fitness management</li><li>Hospital &amp; Clinic workflow</li><li>Clothing &amp; Garment traders</li><li>Salon, Coaching &amp; Electronics</li></ul></article>
           </div>
         </div>
       </section>
@@ -1037,6 +1092,7 @@
           <h4>Products</h4>
           <a href="/features">Business Management</a>
           <a href="/hospitality">Vyastha Hospitality</a>
+          <a href="/vehicle">Vyastha Vehicle</a>
           <a href="/pricing">Pricing</a>
           <a href="/security">Security</a>
         </div>
