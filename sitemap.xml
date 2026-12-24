@@ -1,11 +1,18 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://discover.vyastha.in/</loc></url>
-  <url><loc>https://discover.vyastha.in/about</loc></url>
+  <url><loc>https://discover.vyastha.in/hospitality</loc></url>
   <url><loc>https://discover.vyastha.in/features</loc></url>
   <url><loc>https://discover.vyastha.in/pricing</loc></url>
+  <url><loc>https://discover.vyastha.in/about</loc></url>
   <url><loc>https://discover.vyastha.in/founders</loc></url>
   <url><loc>https://discover.vyastha.in/security</loc></url>
   <url><loc>https://discover.vyastha.in/contact</loc></url>
+  <url><loc>https://discover.vyastha.in/business-billing-software</loc></url>
+  <url><loc>https://discover.vyastha.in/pos-billing-software</loc></url>
+  <url><loc>https://discover.vyastha.in/inventory-management</loc></url>
+  <url><loc>https://discover.vyastha.in/hotel-management-software</loc></url>
+  <url><loc>https://discover.vyastha.in/restaurant-management-software</loc></url>
+  <url><loc>https://discover.vyastha.in/cafe-management-software</loc></url>
+  <url><loc>https://discover.vyastha.in/qr-ordering-software</loc></url>
 </urlset>
